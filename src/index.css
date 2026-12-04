@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 35 20% 97%; /* Warm off-white */
+    --foreground: 220 20% 10%; /* Deep rich navy-black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 42 90% 50%; /* Vivid Amber-Gold */
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 35 15% 94%; /* Warm light grey */
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 35 10% 90%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 42 90% 95%;
+    --accent-foreground: 42 80% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 35 10% 88%;
+    --input: 35 10% 88%;
+    --ring: 42 90% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 20% 20%;
+    --sidebar-primary: 220 20% 10%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 35 15% 94%;
+    --sidebar-accent-foreground: 220 20% 10%;
+    --sidebar-border: 35 10% 88%;
+    --sidebar-ring: 42 90% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 35 15% 96%;
+    --card: 220 18% 11%;
+    --card-foreground: 35 15% 96%;
+    --border: 220 15% 16%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: hsl(42 90% 50% / 0.25);
+    color: hsl(220 20% 10%);
+  }
+}
+
+@layer utilities {
+  /* ── Clean UI Utilities ── */
+  .section-white {
+    @apply bg-white;
+  }
+
+  .section-grey {
+    @apply bg-[hsl(var(--secondary))];
+  }
+
+  .container-custom {
+    @apply max-w-[1320px] mx-auto px-6;
+  }
+
+  .card-clean {
+    @apply bg-white border border-muted shadow-sm hover:shadow-lg transition-all duration-300;
+  }
+
+  /* ── Gold Gradient Text ── */
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #f5c518 0%, #e8a000 40%, #c8820a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Card Glow ── */
+  .card-glow {
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+  }
+  .card-glow:hover {
+    box-shadow: 0 20px 60px -10px rgba(232, 160, 0, 0.22), 0 4px 20px -4px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+  }
+
+  /* ── Gold shimmer animation ── */
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .gold-shimmer {
+    background: linear-gradient(90deg, #e8a000 25%, #ffd65e 50%, #e8a000 75%);
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Noise Texture ── */
+  .noise-bg {
+    position: relative;
+  }
+
+  .noise-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.012'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Content Reveal ── */
+  .content-fade-up {
+    animation: contentFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes contentFadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Loading Screen ── */
+  @keyframes loadReveal {
+    0% { clip-path: inset(0 0 100% 0); }
+    100% { clip-path: inset(0 0 0% 0); }
+  }
+
+  @keyframes loadFadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Float animation ── */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .float-anim {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* ── Pulse ring ── */
+  @keyframes pulseRing {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+}

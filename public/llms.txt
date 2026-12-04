@@ -1,0 +1,13 @@
+# Pro Realtors
+
+> Sri Lanka's trusted real estate professionals — buy, sell or rent houses, apartments, land and commercial properties across Colombo.
+
+Pro Realtors (prorealtors.lk) is a Colombo-based real estate company serving all 18 Colombo districts including Colombo 01–15, Dehiwala, Mount Lavinia, Rajagiriya, Battaramulla and Nugegoda. Services include residential and commercial sales, rentals, property valuation, investment advisory and property management. Pricing is shown in Sri Lankan Rupees (LKR).
+
+## Pages
+
+- [Home](/): Featured listings, search and company overview.
+- [Properties](/properties): Browse all properties for sale and rent across Colombo.
+- [Company](/company): About Pro Realtors — mission, vision and team.
+- [Contact](/contact): Get in touch with our property professionals.
+- [List Property](/list-property): Submit your property for sale or rent.
