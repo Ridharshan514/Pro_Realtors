@@ -27,13 +27,25 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 
+interface InquiryRecord {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string | null;
+  message: string;
+  status: string;
+  created_at: string;
+  property_id?: string | null;
+  properties?: { title: string; id: string } | null;
+}
+
 export default function InquiriesManager() {
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedInquiry, setSelectedInquiry] = useState<any>(null);
+  const [selectedInquiry, setSelectedInquiry] = useState<InquiryRecord | null>(null);
   const [filterType, setFilterType] = useState<"all" | "inquiry" | "listing">("all");
 
-  const { data: inquiries = [], isLoading } = useQuery({
+  const { data: inquiries = [], isLoading } = useQuery<InquiryRecord[]>({
     queryKey: ["admin-inquiries"],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -48,7 +60,7 @@ export default function InquiriesManager() {
         .order("created_at", { ascending: false });
 
       if (error) throw error;
-      return data;
+      return (data || []) as InquiryRecord[];
     },
   });
 
@@ -81,7 +93,7 @@ export default function InquiriesManager() {
     },
   });
 
-  const filteredInquiries = inquiries.filter((inquiry: any) => {
+  const filteredInquiries = inquiries.filter((inquiry) => {
     const isListing = inquiry.message.includes("[LISTING REQUEST]");
     const matchesFilter = 
       filterType === "all" || 
@@ -108,7 +120,7 @@ export default function InquiriesManager() {
         <div className="flex items-center gap-3">
           <Badge variant="outline" className="h-10 px-4 rounded-xl border-muted bg-white text-foreground/60 font-bold gap-2">
             <Clock size={14} className="text-amber-500" />
-            {inquiries?.filter((q: any) => q.status === "pending").length || 0} Pending
+            {inquiries?.filter((q) => q.status === "pending").length || 0} Pending
           </Badge>
         </div>
       </div>
@@ -155,7 +167,7 @@ export default function InquiriesManager() {
             </TableHeader>
             <TableBody>
               {filteredInquiries.length > 0 ? (
-                filteredInquiries.map((inquiry: any) => {
+                filteredInquiries.map((inquiry) => {
                   const isListing = inquiry.message.includes("[LISTING REQUEST]");
                   return (
                     <TableRow 

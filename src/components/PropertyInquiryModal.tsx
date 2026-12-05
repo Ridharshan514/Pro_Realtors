@@ -73,7 +73,7 @@ export default function PropertyInquiryModal({
       toast.success("Inquiry sent successfully! Our team will contact you soon.");
       form.reset();
       onClose();
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error submitting inquiry:", error);
       toast.error("Failed to send inquiry. Please try again.");
     } finally {

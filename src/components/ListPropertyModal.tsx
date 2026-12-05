@@ -92,7 +92,7 @@ ${values.message}
       toast.success("Listing request submitted! Our agents will contact you for a valuation.");
       form.reset();
       onClose();
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error submitting listing request:", error);
       toast.error("Failed to submit request. Please try again.");
     } finally {

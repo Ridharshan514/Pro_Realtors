@@ -43,7 +43,7 @@ const Properties = () => {
   // Reset to page 1 when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [activeTab, searchQuery, minPrice, maxPrice, status]);
+  }, [activeTab, searchQuery, minPrice, maxPrice, status, beds]);
 
   const filtered = useMemo(() => allProperties.filter((p) => {
     const matchesCategory = activeTab === "all" || p.category === activeTab;

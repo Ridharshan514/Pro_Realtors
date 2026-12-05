@@ -58,8 +58,9 @@ export default function ListProperty() {
 
         const { data: urlData } = supabase.storage.from("property-images").getPublicUrl(path);
         newUrls.push(urlData.publicUrl);
-      } catch (err: any) {
-        toast.error(`Failed to upload ${file.name}: ${err.message}`);
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : "Upload failed";
+        toast.error(`Failed to upload ${file.name}: ${message}`);
       }
     }
 
@@ -105,8 +106,9 @@ export default function ListProperty() {
 
       toast.success("Property listed successfully! We will contact you soon.");
       setTimeout(() => navigate("/"), 2500);
-    } catch (error: any) {
-      toast.error(error.message || "Failed to submit listing");
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to submit listing";
+      toast.error(message);
     } finally {
       setIsSubmitting(false);
     }
