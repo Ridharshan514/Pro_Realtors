@@ -1,4 +1,4 @@
-﻿import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -20,7 +20,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useProperties } from "@/hooks/useProperties";
 import SEOHead from "@/components/SEOHead";
-import heroHouse from "@/assets/hero-house-3d.png.asset.json";
+import heroHouse from "@/assets/hero-house.png";
 
 /* ---------- data ---------- */
 const colomboDistricts = [
@@ -333,7 +333,7 @@ const Landing = () => {
                 <div className="w-[80%] h-[80%] rounded-full bg-[#c9a44c]/15 blur-[100px]" />
               </div>
               <motion.img
-                src={heroHouse.url}
+                src={heroHouse}
                 alt="Premium isometric home — Pro Realtors Colombo"
                 className="relative w-full max-w-[640px] mx-auto drop-shadow-[0_40px_60px_rgba(0,0,0,0.55)]"
                 animate={{ y: [0, -14, 0] }}
