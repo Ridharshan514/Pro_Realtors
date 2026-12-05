@@ -33,7 +33,7 @@ export default function AccountManager() {
     }
 
     // We can't query auth.users directly, so we show user_id and role
-    const users: AdminUser[] = (data || []).map((r: any) => ({
+    const users: AdminUser[] = (data || []).map((r: { user_id: string; role: "admin" | "super_admin" }) => ({
       user_id: r.user_id,
       role: r.role,
     }));
@@ -66,8 +66,9 @@ export default function AccountManager() {
       setNewPassword("");
       setNewRole("admin");
       fetchAdmins();
-    } catch (err: any) {
-      toast.error(err.message || "Failed to create admin");
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Failed to create admin";
+      toast.error(message);
     } finally {
       setCreating(false);
     }
@@ -228,7 +229,7 @@ export default function AccountManager() {
                       </div>
                       <div>
                         <label className="text-xs font-bold text-foreground/60 uppercase tracking-widest mb-2 block">Role</label>
-                        <select required value={newRole} onChange={(e) => setNewRole(e.target.value as any)} className={`${inputClass} appearance-none`}>
+                        <select required value={newRole} onChange={(e) => setNewRole(e.target.value as "admin" | "super_admin")} className={`${inputClass} appearance-none`}>
                           <option value="admin">Administrator (Manage Properties)</option>
                           <option value="super_admin">Super Admin (Full System Access)</option>
                         </select>

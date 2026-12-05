@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import type { Session } from "@supabase/supabase-js";
 import { motion, AnimatePresence } from "framer-motion";
 import { Home, LayoutDashboard, Building2, Users, Settings, LogOut, Menu, X, Bell, Mail, FileSignature } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,13 +10,13 @@ const logo = "/logo.png";
 
 const AdminLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const verifyAdmin = async (session: any) => {
+    const verifyAdmin = async (session: Session | null) => {
       if (!session) {
         setSession(null);
         setLoading(false);
@@ -26,7 +27,7 @@ const AdminLayout = () => {
         .from("user_roles")
         .select("role")
         .eq("user_id", session.user.id);
-      const isAdmin = roles?.some((r: any) => r.role === "admin" || r.role === "super_admin");
+      const isAdmin = roles?.some((r: { role: string }) => r.role === "admin" || r.role === "super_admin");
       if (!isAdmin) {
         await supabase.auth.signOut();
         setSession(null);

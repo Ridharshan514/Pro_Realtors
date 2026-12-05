@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { MessageSquare, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { MessageSquare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
@@ -7,8 +7,10 @@ export default function FloatingContactButton() {
   const navigate = useNavigate();
   const [showTooltip, setShowTooltip] = useState(true);
 
-  // Hide tooltip after some time or interaction
-  setTimeout(() => setShowTooltip(false), 8000);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowTooltip(false), 8000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <>

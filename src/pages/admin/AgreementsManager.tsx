@@ -10,7 +10,10 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 
-type Agreement = Record<string, any>;
+type Agreement = {
+  id: string;
+  [key: string]: string | null | undefined;
+};
 
 const Detail = ({ label, value }: { label: string; value?: string | null }) => (
   <div className="space-y-1">
@@ -53,8 +56,8 @@ export default function AgreementsManager() {
   const filtered = agreements.filter((a) =>
     !term ||
     [a.owner_name, a.signer_name, a.phone, a.email, a.property_address, a.serial]
-      .filter(Boolean)
-      .some((value: string) => value.toLowerCase().includes(term))
+      .filter((value): value is string => Boolean(value))
+      .some((value) => value.toLowerCase().includes(term))
   );
 
   return (

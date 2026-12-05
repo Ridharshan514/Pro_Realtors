@@ -56,8 +56,9 @@ export default function Inquiry() {
 
       toast.success("Inquiry sent successfully!");
       setTimeout(() => navigate("/"), 2000);
-    } catch (error: any) {
-      toast.error(error.message || "Failed to send inquiry");
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to send inquiry";
+      toast.error(message);
     } finally {
       setIsSubmitting(false);
     }

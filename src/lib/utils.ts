@@ -9,7 +9,7 @@ export function formatPriceDisplay(price: string): string {
   if (!price) return "";
   
   // Normalize by removing Rs/₨ and extra spaces
-  let clean = price.replace(/^(Rs\.?|₨)\s*/i, '').trim();
+  const clean = price.replace(/^(Rs\.?|₨)\s*/i, '').trim();
   
   // If it already has commas, just return it normalized
   if (clean.includes(',')) return `Rs. ${clean}`;
