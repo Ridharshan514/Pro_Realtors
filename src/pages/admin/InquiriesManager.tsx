@@ -26,6 +26,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { isSafeHttpUrl } from "@/lib/utils";
 
 interface InquiryRecord {
   id: string;
@@ -332,7 +333,7 @@ export default function InquiriesManager() {
                                 <span className="flex-1 h-px bg-muted" />
                               </h4>
                               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                                {data.images.map((url: string, i: number) => (
+                                {data.images.filter((url: unknown): url is string => typeof url === "string" && isSafeHttpUrl(url)).map((url: string, i: number) => (
                                   <a 
                                     key={i} 
                                     href={url} 

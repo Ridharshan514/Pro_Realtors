@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+﻿import { useState, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
@@ -40,8 +40,10 @@ export default function ListProperty() {
     const newUrls: string[] = [];
 
     for (const file of Array.from(files)) {
-      if (!file.type.startsWith("image/")) {
-        toast.error(`${file.name}: Only images allowed`);
+      const allowedImageTypes: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+      const safeExt = allowedImageTypes[file.type];
+      if (!safeExt) {
+        toast.error(`${file.name}: Only JPG, PNG, and WebP images are allowed`);
         continue;
       }
       if (file.size > 10 * 1024 * 1024) {
@@ -50,8 +52,7 @@ export default function ListProperty() {
       }
 
       try {
-        const ext = file.name.split(".").pop();
-        const path = `listing-requests/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        const path = `listing-requests/${Date.now()}-${Math.random().toString(36).slice(2)}.${safeExt}`;
         const { error: uploadError } = await supabase.storage.from("property-images").upload(path, file);
         
         if (uploadError) throw uploadError;

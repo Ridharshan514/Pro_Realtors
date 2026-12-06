@@ -9,7 +9,7 @@ import { useProperties } from "@/hooks/useProperties";
 import PageLayout from "@/components/PageLayout";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
-import { formatPriceDisplay } from "@/lib/utils";
+import { formatPriceDisplay, isSafeHttpUrl } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 import placeholderImg from "/placeholder.svg";
 import SoldOverlay from "@/components/SoldOverlay";
@@ -229,8 +229,8 @@ const PropertyDetails = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-[#f5c518] to-[#e8a000] rotate-180 transition-transform duration-500 group-hover:scale-105" />
                 <span className="relative z-10 block">Inquire Now</span>
               </Button>
-              {property.video_url && (
-                <a href={property.video_url} target="_blank" rel="noopener noreferrer">
+              {isSafeHttpUrl(property.video_url) && (
+                <a href={property.video_url!} target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" className="px-6 py-4 sm:py-6 rounded-xl font-bold uppercase tracking-widest text-xs h-auto w-full sm:w-auto border-red-500/30 text-red-600 hover:bg-red-50 hover:border-red-500 transition-all gap-2">
                     <Video size={18} /> Watch Video
                   </Button>
