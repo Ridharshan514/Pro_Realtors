@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+﻿import { useState, useRef, useEffect } from "react";
 import { Plus, Search, Edit2, Trash2, X, ChevronLeft, ChevronRight, Save, Star, Clock, Upload, Image as ImageIcon, GripVertical, Ban, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -249,7 +249,7 @@ export default function PropertiesManager() {
         continue;
       }
 
-      const ext = file.name.split(".").pop();
+      const ext = file.type.startsWith("image/png") ? "png" : "jpg";
       const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
       const { error } = await supabase.storage.from("property-images").upload(path, file);
       if (error) {
